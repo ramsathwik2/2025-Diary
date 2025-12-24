@@ -1,0 +1,217 @@
+/* =========================
+   Reset
+========================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body{
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% -10%, #2b1a16 0, #050308 55%) fixed,
+    radial-gradient(circle at 80% 120%, #26121b 0, #050308 45%) fixed;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================
+   Background overlays
+========================= */
+.bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.vignette{
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,.88) 100%);
+  opacity: .95;
+}
+.noise{
+  position: absolute; inset: 0;
+  opacity: .10;
+  mix-blend-mode: soft-light;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 1px, transparent 1px 4px);
+}
+
+/* =========================
+   Main layout (hard-center)
+========================= */
+.shell{
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+}
+
+/* "Stage" defines the max visible area for the book */
+.stage{
+  width: min(94vw, 980px);
+  height: min(90vh, 680px);
+  display: grid;
+  place-items: center;
+}
+
+/* =========================
+   Flipbook container
+========================= */
+.flipbook{
+  width: 100%;
+  height: 100%;
+
+  /* visual */
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000; /* important: if wrapper doesn't fill, you see black not white */
+  box-shadow: 0 40px 90px rgba(0,0,0,.80);
+
+  /* center whatever the library renders inside */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================
+   StPageFlip internal CSS (do not "improve" these)
+   Taken from demo output structure: wrapper + absolutely positioned canvas + blocks/items.
+========================= */
+.stf__wrapper{
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  transform: translateZ(0);
+  margin: auto; /* this is what keeps it centered in your container */
+} /* demo shows these exact rules/classes [page:1] */
+
+.stf__wrapper canvas{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  display: block;
+} /* demo shows canvas positioned like this [page:1] */
+
+.stf__block{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+} /* demo shows this block wrapper [page:1] */
+
+.stf__item{
+  display: none;
+  position: absolute;
+} /* demo shows items are absolute and hidden by default [page:1] */
+
+.stf__outerShadow,
+.stf__innerShadow{
+  position: absolute;
+} /* demo shows these shadow layers [page:1] */
+
+/* =========================
+   Intro overlay (“Open the book”)
+========================= */
+.intro{
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, rgba(8,4,10,.92), rgba(0,0,0,.96));
+  z-index: 50;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+
+.intro.hidden{
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-card{
+  width: min(520px, 92vw);
+  padding: 26px 22px;
+  border-radius: 22px;
+  background: rgba(10,6,12,.86);
+  box-shadow: 0 28px 90px rgba(0,0,0,.75);
+  border: 1px solid rgba(255,255,255,.08);
+  text-align: center;
+  color: rgba(255,255,255,.92);
+}
+
+.intro-badge{
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  opacity: .65;
+  margin-bottom: 10px;
+}
+
+.intro-title{
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.intro-sub{
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: .72;
+  margin-bottom: 18px;
+}
+
+.intro-btn{
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(240,196,106,.75);
+  background: radial-gradient(circle at 20% 0, #f8e1a2, #c8913c);
+  color: #2b130c;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* =========================
+   Small screens
+========================= */
+@media (max-width: 520px){
+  .shell{ padding: 14px; }
+  .stage{ width: 94vw; height: 86vh; }
+  .intro-title{ font-size: 22px; }
+}
+/* Cover page: hide the empty half in LANDSCAPE and center the visible cover */
+.flipbook.cover-only{
+  clip-path: inset(0 0 0 50%); /* show right half only (your cover is on the right) */
+}
+
+/* shift the rendered spread so the right-half (cover) sits centered */
+/* Cover-only (landscape): center the cover without touching .stf__wrapper transforms */
+.flipbook.cover-only{
+  /* Show only the half where the cover actually is (usually right half) */
+  clip-path: inset(0 0 0 50%);
+  /* Move that half to the center */
+  transform: translateX(-25%);
+  transform-origin: center;
+}
+
+/* If your cover is actually on the LEFT, swap to this instead:
+.flipbook.cover-only{ clip-path: inset(0 50% 0 0); transform: translateX(25%); }
+*/
+
+.sfx-toggle{
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(0,0,0,.35);
+  color: rgba(255,255,255,.85);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  font: 600 12px/1 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}

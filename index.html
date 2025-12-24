@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2025 Digital Diary</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="vignette"></div>
+    <div class="noise"></div>
+  </div>
+  <audio id="flipSfx" src="sounds/page-flip.mp3" preload="auto"></audio>
+<button class="sfx-toggle" id="sfxToggle" aria-label="Toggle page sound">Sound: ON</button>
+
+<audio id="bgm" src="sounds/sparks.mp3" preload="auto" loop></audio>
+<button class="sfx-toggle" id="bgmToggle">Music: ON</button>
+
+  <!-- Intro overlay -->
+  <section class="intro" id="intro">
+    <div class="intro-card">
+      <div class="intro-badge">digicam diary · 2025</div>
+      <div class="intro-title">Some years never end.</div>
+      <div class="intro-sub">They live as pages you keep opening again and again.</div>
+      <button class="intro-btn" id="openBtn">Open the book</button>
+    </div>
+  </section>
+
+  <main class="shell">
+    <div class="stage">
+      <div id="flipbook" class="flipbook" aria-label="2025 Diary flipbook"></div>
+    </div>
+  </main>
+
+  <script src="vendor/page-flip.browser.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
